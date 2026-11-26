@@ -1,0 +1,8 @@
+backend/scamsathi.db
+.env
+venv/
+.venv/
+node_modules/
+
+__pycache__/
+*.py[cod]

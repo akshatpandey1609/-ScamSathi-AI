@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScamSathi AI — Enterprise Anti-Fraud &amp; Cyber Defense Ecosystem</title>
+  <meta name="description" content="Commercial-grade anti-scam defense ecosystem: Truecaller-style caller guard, Screenshot OCR, Dark Web Monitor, 1930 Cyber Cell Dossier, and Keypad Bharat support." />
+  
+  <!-- Premium Fonts (Space Grotesk + Plus Jakarta Sans + JetBrains Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <!-- Three.js 3D WebGL Library via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="lang-en">
+  <!-- Subtle Quantum Hexagon & Atmospheric Mesh -->
+  <div class="mesh-bg" aria-hidden="true"></div>
+  <div class="glow-spot spot-cyan" aria-hidden="true"></div>
+  <div class="glow-spot spot-emerald" aria-hidden="true"></div>
+
+  <!-- ==================== CINEMATIC INTRO SCREEN (NETFLIX STYLE) ==================== -->
+  <div id="cinematicIntro" class="cinematic-intro-overlay">
+    <button type="button" id="btnSkipIntro" class="btn-skip-intro">SKIP INTRO ✕</button>
+    <div class="intro-content">
+      <!-- 3D Ribbon / Shield Icon Assembly -->
+      <div class="intro-emblem-wrap">
+        <div class="intro-shockwave"></div>
+        <div class="intro-shield">
+          <span class="shield-glyph">🛡️</span>
+          <span class="shield-letter">S</span>
+        </div>
+        <div class="intro-laser-streaks">
+          <span class="streak s1"></span>
+          <span class="streak s2"></span>
+          <span class="streak s3"></span>
+          <span class="streak s4"></span>
+        </div>
+      </div>
+      <h1 class="intro-brand-title">SCAMSATHI<span>AI</span></h1>
+      <p class="intro-brand-tagline">NATIONAL CYBER DEFENSE PLATFORM</p>
+
+      <div class="intro-status-pulse">
+        <span class="intro-dot"></span>
+        <span>INITIALIZING DEFENSE RADAR SUBSYSTEMS...</span>
+      </div>
+      <button type="button" id="btnIntroSound" class="btn-intro-audio" aria-label="Enable cinematic intro sound">
+        <span aria-hidden="true">▶</span> ENABLE CINEMATIC SOUND
+      </button>
+      <p class="intro-audio-note">Tap once to play the ScamSathi intro tone</p>
+    </div>
+  </div>
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="#landing" class="brand-link" id="brandHomeLink">
+        <div class="brand-icon">
+          <span class="icon-shield">🛡️</span>
+          <span class="icon-pulse"></span>
+        </div>
+        <div class="brand-info">
+          <span class="brand-name">SCAMSATHI<span class="brand-ai"> AI</span></span>
+          <span class="brand-sub" data-i18n="tagline">NATIONAL CYBER DEFENSE</span>
+        </div>
+      </a>
+    </div>
+
+    <nav class="nav-links" id="mainNavLinks">
+      <a href="#features" class="nav-item" id="navFeaturesBtn" data-i18n="navFeatures">Features</a>
+      <a href="#stats-section" class="nav-item" id="navTelemetryBtn" data-i18n="navTelemetry">Live Telemetry</a>
+      <a href="#bharat-section" class="nav-item" id="navBharatBtn" data-i18n="navBharat">Keypad Bharat</a>
+      <a href="#android-section" class="nav-item" id="navAndroidBtn" data-i18n="navAndroid">Android Overlay</a>
+      <button class="nav-item highlight-link" id="navDashboardBtn" data-i18n="navSuite">🛡️ Defense Console</button>
+    </nav>
+
+    <div class="nav-right">
+      <!-- Indic Language Selector Pill -->
+      <div class="lang-selector-wrap">
+        <button class="btn-lang-pill" id="btnLangToggle" title="Change Language / भाषा बदलें">
+          <span class="lang-globe">🌐</span>
+          <span id="currentLangLabel">English</span>
+          <span class="chevron">▾</span>
+        </button>
+        <div class="lang-dropdown" id="langDropdown">
+          <div class="lang-option active" data-lang="en">
+            <strong>English</strong>
+            <small>Default International</small>
+          </div>
+          <div class="lang-option" data-lang="hi">
+            <strong>हिन्दी (Hindi)</strong>
+            <small>संपूर्ण भारतीय भाषा</small>
+          </div>
+          <div class="lang-option" data-lang="hinglish">
+            <strong>Hinglish</strong>
+            <small>Desi Style Mix</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Auth Action Button (Truecaller-Style) -->
+      <div id="authNavContainer">
+        <button class="btn-auth-nav" id="btnOpenAuthModal">
+          <span class="auth-icon">📲</span>
+          <span data-i18n="btnSignIn">Sign In with Phone</span>
+        </button>
+      </div>
+
+      <!-- Emergency 1930 Direct Dial -->
+      <a href="tel:1930" class="btn-emergency-nav" title="Call National Cyber Helpline 1930">
+        <span class="siren">🚨</span>
+        <span>1930</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ==================== VIEW 0: FIRST-CLASS LOGIN & ONBOARDING PAGE ==================== -->
+  <main id="view-auth" class="hidden-view">
+    <div class="auth-page-container">
+      <div class="auth-page-card">
+        <div class="auth-header">
+          <div class="auth-logo">
+            <span>🛡️</span>
+          </div>
+          <h2>ScamSathi Defense Gateway</h2>
+          <p>Citizen Anti-Fraud Verification &amp; Biometric Radar</p>
+        </div>
+
+        <!-- Step 1: Phone -->
+        <div class="auth-step active" id="authPageStepPhone">
+          <div class="form-group-cyber">
+            <label class="input-label">INDIAN MOBILE NUMBER</label>
+            <div class="phone-input-group">
+              <span class="country-badge">🇮🇳 +91</span>
+              <input type="tel" id="authPagePhoneNumber" maxlength="10" placeholder="98765 43210" autocomplete="tel" />
+            </div>
+          </div>
+          <button class="btn-primary-block" id="btnPageSendOtp">
+            AUTHENTICATE WITH 6-DIGIT OTP →
+          </button>
+          <div class="auth-page-alt-actions">
+            <span class="auth-divider-text">or explore without signing in</span>
+            <button type="button" class="btn-subtle btn-full-width" id="btnPageExplorePortal">
+              🌐 Explore Public Portal &amp; Live Telemetry →
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2: OTP -->
+        <div class="auth-step" id="authPageStepOtp">
+          <div class="form-group-cyber">
+            <label class="input-label">ENTER 6-DIGIT VERIFICATION CODE</label>
+            <p class="sub-hint" id="otpPagePhoneNotice" style="margin-bottom:12px; font-size:0.75rem; color:var(--text-secondary);"></p>
+            <div class="otp-inputs-row">
+              <input type="text" class="otp-digit otp-page-digit" maxlength="1" inputmode="numeric" />
+              <input type="text" class="otp-digit otp-page-digit" maxlength="1" inputmode="numeric" />
+              <input type="text" class="otp-digit otp-page-digit" maxlength="1" inputmode="numeric" />
+              <input type="text" class="otp-digit otp-page-digit" maxlength="1" inputmode="numeric" />
+              <input type="text" class="otp-digit otp-page-digit" maxlength="1" inputmode="numeric" />
+              <input type="text" class="otp-digit otp-page-digit" maxlength="1" inputmode="numeric" />
+            </div>
+          </div>
+
+          <div class="dev-otp-helper" id="devPageOtpBanner" style="display:none;">
+            <small style="color:var(--cyan); font-weight:700;">[DEV TEST OTP]:</small>
+            <strong id="devPageOtpCode" style="color:#fff; letter-spacing:2px; font-family:var(--font-mono); margin-left:6px;"></strong>
+            <small style="color:var(--text-muted); display:block; font-size:0.68rem; margin-top:2px;">(Click to auto-fill for testing)</small>
+          </div>
+
+          <button class="btn-primary-block" id="btnPageVerifyOtp">
+            CONTINUE TO LANGUAGE PREFERENCE →
+          </button>
+
+          <div class="resend-row">
+            <span>Didn't receive code?</span>
+            <button type="button" class="btn-text-link" id="btnPageResendOtp">Resend OTP</button>
+          </div>
+        </div>
+
+        <p class="auth-footer-note">
+          🔒 End-to-end encrypted session. Citizen data is protected under India Digital Personal Data Protection (DPDP) Act 2023.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== VIEW 0.5: LANGUAGE PREFERENCE ONBOARDING DASHBOARD ==================== -->
+  <main id="view-lang-select" class="hidden-view">
+    <div class="lang-select-container">
+      <div class="lang-select-card">
+        <div class="lang-select-header">
+          <div class="lang-globe-icon">🌐</div>
+          <h2 id="langSelectHeading">Select Cyber Defense Language</h2>
+          <p id="langSelectSubHeading">अपनी सुरक्षा भाषा चुनें · Choose your preferred language for Defense Console, Voice Alerts &amp; FIR Dossiers</p>
+        </div>
+
+        <div class="lang-cards-grid">
+          <!-- Card 1: English -->
+          <div class="lang-choice-card" data-choice="en" id="langCardEn">
+            <div class="lang-card-badge">STANDARD</div>
+            <div class="lang-card-flag">🇬🇧</div>
+            <h3>English</h3>
+            <p>International Cyber Security Command Center with technical forensic terminology.</p>
+            <div class="lang-pill-status">Select</div>
+          </div>
+
+          <!-- Card 2: Pure Hindi (संपूर्ण हिन्दी) -->
+          <div class="lang-choice-card active" data-choice="hi" id="langCardHi">
+            <div class="lang-card-badge featured">राष्ट्रभाषा · संपूर्ण हिन्दी</div>
+            <div class="lang-card-flag">🇮🇳</div>
+            <h3>हिन्दी (Hindi)</h3>
+            <p>संपूर्ण भारतीय भाषा — 100% शुद्ध हिन्दी इंटरफ़ेस, सरल व्याख्या, और बोलकर समझाने वाली आवाज़।</p>
+            <div class="lang-pill-status">चयनित (Selected)</div>
+          </div>
+
+          <!-- Card 3: Hinglish -->
+          <div class="lang-choice-card" data-choice="hinglish" id="langCardHinglish">
+            <div class="lang-card-badge">DESI HYBRID</div>
+            <div class="lang-card-flag">🗣️</div>
+            <h3>Hinglish</h3>
+            <p>Desi Cyber Blend — Mix Hindi &amp; English, fast understanding for everyday smartphone users.</p>
+            <div class="lang-pill-status">Select</div>
+          </div>
+        </div>
+
+        <div class="lang-select-actions">
+          <button type="button" class="btn-primary-block btn-lg" id="btnConfirmLanguage">
+            <span id="btnConfirmLanguageText">कमांड सेंटर में प्रवेश करें (ENTER DEFENSE DASHBOARD) →</span>
+          </button>
+          <button type="button" class="btn-subtle" id="btnSkipLangToLanding">
+            ← Back to Public Portal
+          </button>
+        </div>
+
+        <p class="auth-footer-note" style="margin-top:16px;">
+          💡 You can also switch languages anytime instantly using the 🌐 selector in the top navigation bar.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== VIEW 1: PUBLIC 3D STARTUP LANDING PAGE ==================== -->
+  <main id="view-landing" class="active-view">
+    <!-- Hero Section with Live Three.js 3D WebGL Holographic Shield -->
+    <section class="hero-section">
+      <div class="hero-left">
+        <div class="startup-pill">
+          <span class="live-dot"></span>
+          <span data-i18n="heroBadge">NATIONAL ANTI-FRAUD DEFENSE NETWORK</span>
+        </div>
+
+        <h1 class="hero-title" data-i18n="heroTitle">
+          Stop Scams Before They Steal Your <span class="gradient-text">Life Savings.</span>
+        </h1>
+
+        <p class="hero-desc" data-i18n="heroDesc">
+          Defending 1.4 Billion citizens against Digital Arrest, Electricity bill power cut extortions, Fake Loan blackmail, and Malicious Banking APKs with sub-20ms Caller ID Radar, Screenshot Vision, and Keypad Phone support.
+        </p>
+
+        <div class="hero-cta-group">
+          <button class="btn-primary-large" id="btnHeroGetProtected" data-i18n="heroCtaPrimary">
+            ⚡ GET FREE PROTECTION NOW
+          </button>
+          <button class="btn-secondary-large" id="btnHeroOpenSuite" data-i18n="heroCtaSecondary">
+            💻 EXPLORE DEFENSE SUITE →
+          </button>
+        </div>
+
+        <div class="hero-trust-bar">
+          <div class="trust-stat">
+            <strong id="liveBlockedCount">14,280+</strong>
+            <span data-i18n="statScamsBlocked">Scams Blocked Today</span>
+          </div>
+          <div class="trust-divider"></div>
+          <div class="trust-stat">
+            <strong id="liveLossPrevented">₹8.4 Cr+</strong>
+            <span data-i18n="statLossPrevented">Citizen Savings Protected</span>
+          </div>
+          <div class="trust-divider"></div>
+          <div class="trust-stat">
+            <strong class="highlight-cyan">&lt; 20ms</strong>
+            <span data-i18n="statRadarSpeed">Truecaller Radar Speed</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D Three.js WebGL Holographic Shield Canvas Container -->
+      <div class="hero-right">
+        <div class="threejs-canvas-wrapper" id="threejsWrapper">
+          <canvas id="threejs-shield-canvas"></canvas>
+          
+          <!-- Interactive 3D Overlay Labels -->
+          <div class="threejs-hud-card hud-top-right">
+            <div class="hud-label" data-i18n="hudTrustIndex">BIOMETRIC TRUST RADAR</div>
+            <div class="hud-val">99.8% VERIFIED</div>
+          </div>
+          
+          <div class="threejs-hud-card hud-bottom-left">
+            <div class="hud-label" data-i18n="hudThreatStatus">ACTIVE PROTECTION</div>
+            <div class="hud-val text-emerald">● TRAI DLT ENFORCED</div>
+          </div>
+
+          <div class="threejs-hint" data-i18n="hud3dHint">
+            👆 Move cursor or touch to rotate 3D Holographic Cyber Shield
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prominent Quick Scam-Analysis Command Console -->
+    <section class="quick-try-bar" id="quick-analysis-console">
+      <div class="quick-bar-wrapper">
+        <div class="quick-console-header">
+          <div class="console-title-group">
+            <span class="badge-tag" style="color:var(--cyan); border-color:rgba(20,184,166,0.35);">ACTIVE HEURISTIC ENGINE</span>
+            <h3>Quick Scam-Analysis Command Console</h3>
+          </div>
+          <span class="console-sub">Multi-vector triage for suspicious messages, APKs, extortion calls, and phishing URLs</span>
+        </div>
+
+        <!-- Sample Quick Pills -->
+        <div class="sample-pills-row" style="margin-top: 10px; margin-bottom: 12px;">
+          <span style="font-size:0.75rem; color:var(--text-muted); font-weight:700;">Simulate Live Attacks:</span>
+          <button type="button" class="pill-btn quick-sample-btn" data-sample="digital-arrest">⚡ CBI Digital Arrest</button>
+          <button type="button" class="pill-btn quick-sample-btn" data-sample="electricity">⚡ Electricity Power Cut</button>
+          <button type="button" class="pill-btn quick-sample-btn" data-sample="bank-kyc">⚡ SBI KYC Suspension</button>
+          <button type="button" class="pill-btn quick-sample-btn" data-sample="apk-trojan">⚡ Bank Rewards Trojan APK</button>
+        </div>
+
+        <div class="quick-bar-container">
+          <div class="quick-input-wrap">
+            <span class="quick-icon">🛡️</span>
+            <input type="text" id="landingQuickInput" placeholder="Paste any suspicious SMS, WhatsApp message, UPI ID, or URL (or click a sample vector above)..." />
+          </div>
+          <button class="btn-quick-scan" id="btnLandingQuickScan" data-i18n="btnTestScan">ANALYZE NOW →</button>
+        </div>
+
+        <!-- Prominent Live Instant Triage Result Panel -->
+        <div id="landingQuickResult" class="landing-result-card" style="display: none;">
+          <div class="result-header-row">
+            <div class="result-risk-meta">
+              <span id="quickRiskBadge" class="risk-badge critical">CRITICAL THREAT</span>
+              <h4 id="quickResultTitle">Fraud Vector Detected</h4>
+            </div>
+            <div class="result-actions-flex" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <!-- Rural & Citizen Accessibility AI Voice Assistant -->
+              <button type="button" class="btn-voice-assist" id="btnQuickVoice" title="Listen to threat explanation in Hindi / आवाज में सुनें">
+                <span class="v-icon">🔊</span>
+                <span class="v-text">AI बोलकर समझाएगा (आवाज में सुनें)</span>
+              </button>
+              <div class="result-score-chip">
+                <span class="score-num" id="quickScoreNum">94</span>
+                <span class="score-den">/ 100 THREAT SCORE</span>
+              </div>
+            </div>
+          </div>
+          <p id="quickSummaryText" class="result-summary-text"></p>
+          
+          <div class="evidence-grid">
+            <div class="evidence-box">
+              <div class="evidence-label">DETECTED IOCS &amp; ATTACK SIGNALS</div>
+              <ul id="quickSignalsList" class="clean-reasons-list"></ul>
+            </div>
+            <div class="evidence-box">
+              <div class="evidence-label">RECOMMENDED NEXT ACTIONS</div>
+              <div id="quickActionsBox" class="advice-bar" style="margin-bottom: 14px;"></div>
+              <div class="quick-action-cta-row">
+                <button type="button" class="btn-primary-sm" id="btnQuickEscalateDossier">⚖️ Escalate to 1930 Cyber Cell Dossier</button>
+                <button type="button" class="btn-secondary-sm" id="btnQuickOpenSuite">Open Full Defense Console →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Core Defense Pillars Grid -->
+    <section class="section-container" id="features">
+      <div class="section-head text-center">
+        <span class="section-tag" data-i18n="tagPillars">PROPRIETARY DEFENSE TECHNOLOGIES</span>
+        <h2 data-i18n="titlePillars">Built from Scratch for Uncompromising Security</h2>
+        <p data-i18n="subPillars">Every layer is engineered to detect social engineering manipulation, illegal VoIP gateways, and zero-day banking phishing.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon-box">📞</div>
+          <h3>Truecaller-Style Caller Radar</h3>
+          <p>Real-time caller ID lookup under 20ms. Validates TRAI DLT headers like <code>AD-HDFCBK</code> and automatically blocks 10-digit SIMs impersonating banks or electricity offices.</p>
+          <span class="feature-badge">TRAI DLT HEADER CACHE</span>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box">📸</div>
+          <h3>Screenshot Vision &amp; OCR Engine</h3>
+          <p>Upload or paste (`Ctrl+V`) screenshots of WhatsApp chats, APK downloads, or fake UPI receipts. Optical OCR extracts hidden URLs and phone numbers for instant forensics.</p>
+          <span class="feature-badge">LOCAL VISUAL PARSER</span>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box">🕵️</div>
+          <h3>Dark Web Breach Monitor</h3>
+          <p>Scans across 1.2+ Billion compromised records (Domino's India, BigBasket, MobiKwik, Telegram stealer-logs) to alert you if passwords or Aadhaar numbers leaked.</p>
+          <span class="feature-badge">ZERO-KNOWLEDGE REPOSITORY</span>
+        </div>
+
+        <div class="feature-card highlight-card">
+          <div class="feature-icon-box">⚖️</div>
+          <h3>1930 Cyber Cell Legal Dossier</h3>
+          <p>Generates court-admissible formal FIR complaint letters under Section 66D IT Act 2000 and Section 318(4) BNS with cryptographic SHA-256 evidence integrity hashes.</p>
+          <span class="feature-badge highlight">RFC 3161 / SHA-256 INTEGRITY</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bharat Inclusivity Showcase (Keypad Phone Feature) -->
+    <section class="section-container bharat-showcase" id="bharat-section">
+      <div class="bharat-box">
+        <div class="bharat-left">
+          <span class="section-tag-emerald">INCLUSIVE BHARAT ARCHITECTURE</span>
+          <h2>Protecting 400M+ Indians on Basic Keypad Phones</h2>
+          <p>Cybercriminals heavily target rural India and elderly citizens who use ₹1,200 Nokia or JioBharat feature phones without cameras or internet. ScamSathi delivers zero-internet protection via GSM USSD (<code>*555#</code>) and SMS Shortcode (<code>56161</code>).</p>
+          <div class="bharat-chips">
+            <span class="b-chip">✓ Works on 2G / GSM</span>
+            <span class="b-chip">✓ No Internet Needed</span>
+            <span class="b-chip">✓ Instant USSD Menu</span>
+          </div>
+          <button class="btn-emerald" id="btnGoKeypadSimulator">🎮 TEST KEYPAD SIMULATOR LIVE →</button>
+        </div>
+        <div class="bharat-right">
+          <div class="mock-ussd-preview">
+            <div class="mock-ussd-header">USSD: *555# (ScamSathi)</div>
+            <div class="mock-ussd-content">
+              ScamSathi Bharat Guard<br/>
+              1. Check Phone Number<br/>
+              2. Check Bank SMS Header<br/>
+              3. Check Suspicious SMS Text<br/>
+              4. Emergency 1930 Info<br/><br/>
+              Reply with option (1-4):
+            </div>
+            <div class="mock-ussd-footer">
+              <span>Send</span>
+              <span>Cancel</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Android Floating Assist Showcase -->
+    <section class="section-container" id="android-section">
+      <div class="android-banner">
+        <div class="android-banner-text">
+          <span class="section-tag-cyan">SAMSUNG AI &amp; GEMINI STYLE OVERLAY</span>
+          <h2>ScamSathi on Android: The Floating Guardian</h2>
+          <p>A floating bubble stays quietly above any active application (WhatsApp, SMS, Phone dialer, Banking apps). One tap takes an instant Google MediaProjection screen crop, extracts IOCs, and slides up an actionable overlay without leaving your conversation.</p>
+          <button class="btn-cyan" id="btnGoAndroidSimulator">📲 PREVIEW ANDROID OVERLAY IN ACTION →</button>
+        </div>
+        <div class="android-banner-visual">
+          <div class="floating-badge-preview">
+            <span class="f-icon">🛡️</span>
+            <div class="f-text">
+              <strong>ScamSathi Assistant Active</strong>
+              <small>Tap to scan active screen</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== VIEW 2: AUTHENTICATED DEFENSE COMMAND SUITE ==================== -->
+  <main id="view-dashboard" class="hidden-view">
+    <!-- User Profile Bar -->
+    <div class="user-profile-bar">
+      <div class="user-profile-left">
+        <div class="user-avatar" id="userAvatarLetter">A</div>
+        <div class="user-meta">
+          <div class="user-name-row">
+            <h3 id="profileFullName">Akshat Kumar</h3>
+            <span class="trust-badge-pill" id="profileBadgePill">VERIFIED CITIZEN GUARD</span>
+          </div>
+          <div class="user-details-row">
+            <span id="profilePhone">+91 98765 43210</span> · 
+            <span id="profileCity">New Delhi, India</span> · 
+            <span id="profileMemberSince">Active Member</span>
+          </div>
+        </div>
+      </div>
+      <div class="user-profile-right">
+        <button class="btn-subtle" id="btnBackToLanding">⌂ Public Portal</button>
+        <button class="btn-subtle danger" id="btnLogoutBtn">Sign Out</button>
+      </div>
+    </div>
+
+    <!-- Suite Tabs Navigation -->
+    <div class="suite-tabs">
+      <button class="suite-tab active" data-suite="ocr">📸 Screenshot OCR</button>
+      <button class="suite-tab" data-suite="threat">🌐 Threat Intel</button>
+      <button class="suite-tab" data-suite="darkweb">🕵️ Dark Web</button>
+      <button class="suite-tab" data-suite="caller">📞 Caller &amp; SMS Radar</button>
+      <button class="suite-tab highlight-suite" data-suite="dossier">⚖️ Cyber Cell 1930 Dossier</button>
+      <button class="suite-tab" data-suite="keypad">📱 Keypad Bharat</button>
+      <button class="suite-tab" data-suite="android">📲 Android Assist</button>
+      <button class="suite-tab" data-suite="reports">📋 Community Intel</button>
+    </div>
+
+    <!-- SUB-PANE 1: SCREENSHOT OCR -->
+    <div id="suite-pane-ocr" class="suite-pane active">
+      <div class="grid-two">
+        <div class="cyber-panel">
+          <div class="panel-head">
+            <h3>Upload Screenshot Evidence</h3>
+            <span class="badge-tag">PNG, JPG, WEBP</span>
+          </div>
+          <div class="ocr-dropzone" id="ocrDropzone">
+            <input type="file" id="ocrFileInput" accept="image/*" style="display:none;" />
+            <div id="dropzonePrompt">
+              <span class="drop-icon">🖼️</span>
+              <h4>Drag &amp; Drop Screenshot here</h4>
+              <p>or click to browse, or press <strong>Ctrl + V</strong> to paste from clipboard</p>
+              <button class="btn-secondary-sm" id="btnBrowseOcr">Select Image File</button>
+            </div>
+            <div id="previewWrapper" style="display:none;">
+              <img id="imagePreview" alt="Screenshot preview" />
+              <button class="btn-remove-img" id="btnRemoveImage">✕</button>
+            </div>
+          </div>
+          <button class="btn-primary-block" id="btnExecuteOcr" disabled>
+            ⚡ EXTRACT TEXT &amp; ANALYZE THREATS →
+          </button>
+          <div class="status-caption" id="ocrStatusText">Waiting for image upload...</div>
+        </div>
+
+        <div class="cyber-panel">
+          <div class="panel-head">
+            <h3>Visual Threat Forensics</h3>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button type="button" class="btn-voice-assist" id="btnOcrVoice" title="Listen in Hindi">
+                <span class="v-icon">🔊</span> <span class="v-text">आवाज में सुनें</span>
+              </button>
+              <span class="risk-badge safe" id="ocrRiskBadge">NO IMAGE</span>
+            </div>
+          </div>
+
+          <div class="score-row">
+            <div class="score-gauge" id="ocrGauge">
+              <span id="ocrScoreVal">0</span>
+              <small>/100</small>
+            </div>
+            <div class="score-meta">
+              <h4 id="ocrLevelText">NOT SCANNED</h4>
+              <p id="ocrEngineText">Engine: Windows Native / Tesseract Vision</p>
+            </div>
+          </div>
+
+          <div class="ioc-box">
+            <label class="input-label">DETECTED INDICATORS OF COMPROMISE (IOCs):</label>
+            <div class="chips-flex" id="ocrIocChips">
+              <span class="empty-hint">Extracted URLs, Phone numbers &amp; UPI IDs will appear here.</span>
+            </div>
+          </div>
+
+          <div class="text-box-wrap">
+            <label class="input-label">EXTRACTED OCR TEXT:</label>
+            <textarea id="ocrExtractedText" readonly placeholder="Extracted screenshot text will appear here..."></textarea>
+          </div>
+
+          <div class="reasons-wrap">
+            <label class="input-label">DETECTED ANOMALIES &amp; WARNINGS:</label>
+            <ul class="clean-reasons-list" id="ocrReasonsList">
+              <li>Upload screenshot to view pattern analysis.</li>
+            </ul>
+          </div>
+          <div class="advice-bar" id="ocrAdviceBox">Safety guidance will appear after scanning.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB-PANE 2: THREAT INTEL -->
+    <div id="suite-pane-threat" class="suite-pane">
+      <div class="grid-two">
+        <div class="cyber-panel">
+          <div class="panel-head">
+            <h3>Deep Threat Analyzer</h3>
+            <select id="threatInputType" class="select-cyber">
+              <option value="message">Full Message / Email</option>
+              <option value="url">Single URL / Domain</option>
+              <option value="phone">Phone / SMS</option>
+            </select>
+          </div>
+          <textarea id="threatInput" class="tall-input" placeholder="Paste suspicious message, phishing link, or email body here..."></textarea>
+          <div class="sample-pills-row">
+            <span>Try Samples:</span>
+            <button class="pill-btn" data-sample="digital-arrest">🚨 Digital Arrest</button>
+            <button class="pill-btn" data-sample="electricity">⚡ Power Cut Tonight</button>
+            <button class="pill-btn" data-sample="bank-kyc">🏦 SBI KYC Block</button>
+            <button class="pill-btn" data-sample="courier-fedex">📦 FedEx Parcel</button>
+            <button class="pill-btn" data-sample="apk-trojan">⚠️ Banking APK</button>
+          </div>
+          <button class="btn-primary-block" id="btnExecuteThreat">EXECUTE DEEP FORENSIC SCAN →</button>
+        </div>
+
+        <div class="cyber-panel">
+          <div class="panel-head">
+            <h3>Threat Forensic Report</h3>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button type="button" class="btn-voice-assist" id="btnThreatVoice" title="Listen in Hindi">
+                <span class="v-icon">🔊</span> <span class="v-text">आवाज में सुनें</span>
+              </button>
+              <span class="risk-badge" id="threatRiskBadge">READY</span>
+            </div>
+          </div>
+          <div class="meter-bar-wrap">
+            <div class="meter-labels">
+              <span>Severity Index</span>
+              <strong id="threatScoreDisplay">0 / 100</strong>
+            </div>
+            <div class="meter-track">
+              <div class="meter-fill" id="threatMeterFill" style="width: 0%;"></div>
+            </div>
+          </div>
+          <div class="summary-card" id="threatSummaryCard">
+            <h4 id="threatSummaryTitle">Engine Standing By</h4>
+            <p id="threatSummaryDesc">Enter content on the left or select a sample scenario to execute intelligence heuristics.</p>
+          </div>
+          <div class="reasons-wrap">
+            <label class="input-label">DETECTED ANOMALIES &amp; PATTERNS:</label>
+            <ul class="clean-reasons-list" id="threatReasonsList">
+              <li>No threat vectors evaluated yet.</li>
+            </ul>
+          </div>
+          <div class="advice-bar" id="threatAdviceBox">
+            🛡️ Always verify suspicious requests independently through official bank portals.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB-PANE 3: DARK WEB BREACH MONITOR -->
+    <div id="suite-pane-darkweb" class="suite-pane">
+      <div class="cyber-panel text-center darkweb-card">
+        <h3>🕵️ Zero-Knowledge Dark Web Breach Search</h3>
+        <p>Scans across 1.2+ Billion compromised records to identify leaked passwords, phone numbers, and identity records.</p>
+        <div class="darkweb-input-flex">
+          <input type="text" id="darkwebQuery" placeholder="Enter Email (e.g. user@gmail.com) or 10-digit Phone" />
+          <button class="btn-primary-sm" id="btnExecuteDarkweb">SCAN DARK WEB →</button>
+        </div>
+      </div>
+
+      <div id="darkwebResults" style="display:none; margin-top: 20px;">
+        <div class="grid-two">
+          <div class="cyber-panel">
+            <div class="panel-head">
+              <h3>Exposure Threat Index</h3>
+              <span class="risk-badge danger" id="darkwebRiskBadge">CRITICAL</span>
+            </div>
+            <div class="score-row">
+              <div class="score-gauge" id="darkwebGauge">
+                <span id="darkwebScoreVal">0</span>
+                <small>/100</small>
+              </div>
+              <div class="score-meta">
+                <h4 id="darkwebLevelText">EXPOSURE DETECTED</h4>
+                <p id="darkwebBreachSummary">0 breaches found</p>
+              </div>
+            </div>
+            <div class="badge-cluster" id="darkwebExposedBadges"></div>
+          </div>
+
+          <div class="cyber-panel">
+            <div class="panel-head">
+              <h3>🛡️ 4-Step Emergency Action Plan</h3>
+            </div>
+            <div class="action-steps-col" id="darkwebRecommendationsList"></div>
+          </div>
+        </div>
+
+        <div class="cyber-panel" style="margin-top: 20px;">
+          <div class="panel-head">
+            <h3>Compromised Data Breaches Catalog</h3>
+          </div>
+          <div class="breaches-grid" id="darkwebBreachesGrid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB-PANE 4: CALLER & SMS RADAR -->
+    <div id="suite-pane-caller" class="suite-pane">
+      <div class="grid-two">
+        <div class="cyber-panel">
+          <div class="panel-head">
+            <h3>Inspect Caller or SMS Sender</h3>
+          </div>
+          <div class="form-group-cyber">
+            <label>Check Mobile Phone Number:</label>
+            <div class="row-flex">
+              <input type="text" id="callerPhoneInput" placeholder="e.g. 9876543210" />
+              <button class="btn-primary-sm" id="btnCheckPhone">Check Phone</button>
+            </div>
+          </div>
+          <div class="divider-line"><span>OR</span></div>
+          <div class="form-group-cyber">
+            <label>Verify TRAI DLT SMS Header:</label>
+            <div class="row-flex">
+              <input type="text" id="callerHeaderInput" placeholder="e.g. AD-HDFCBK or 10-digit SIM" />
+              <button class="btn-secondary-sm" id="btnCheckHeader">Verify Header</button>
+            </div>
+            <small class="muted-note">Mandatory under TRAI: Banks NEVER send official alerts from 10-digit personal SIMs.</small>
+          </div>
+        </div>
+
+        <div class="cyber-panel">
+          <div class="panel-head">
+            <h3>Caller &amp; Sender Reputation</h3>
+            <span class="risk-badge" id="callerVerdictBadge">READY</span>
+          </div>
+          <div class="caller-card-ui" id="callerCard">
+            <div class="caller-avatar" id="callerAvatar">📱</div>
+            <div class="caller-info">
+              <h3 id="callerTitle">Enter an identifier</h3>
+              <p id="callerSubtitle">Check phone number or SMS header to view trust score.</p>
+              <div class="caller-tags" id="callerTags"></div>
+            </div>
+          </div>
+          <div class="reasons-wrap">
+            <label class="input-label">VERIFICATION DETAILS:</label>
+            <ul class="clean-reasons-list" id="callerReasonsList">
+              <li>No verification query performed yet.</li>
+            </ul>
+          </div>
+          <div class="advice-bar" id="callerAdviceBox">Protection advice will appear here.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB-PANE 5: CYBER CELL 1930 FIR DOSSIER -->
+    <div id="suite-pane-dossier" class="suite-pane">
+      <div class="grid-two">
+        <div class="cyber-panel">
+          <div class="panel-head">
+            <h3>Incident &amp; Accused Particulars</h3>
+            <span class="badge-tag">COURT ADMISSIBLE</span>
+          </div>
+          <form id="dossierForm" class="cyber-form">
+            <div class="row-two">
+              <div class="form-group-cyber">
+                <label>Victim Full Name *</label>
+                <input type="text" id="dossierVictimName" required placeholder="e.g. Ramesh Kumar" />
+              </div>
+              <div class="form-group-cyber">
+                <label>Victim Mobile *</label>
+                <input type="tel" id="dossierVictimPhone" required placeholder="e.g. 9876543210" />
+              </div>
+            </div>
+            <div class="row-two">
+              <div class="form-group-cyber">
+                <label>City &amp; State *</label>
+                <input type="text" id="dossierLocation" required placeholder="e.g. Lucknow, Uttar Pradesh" />
+              </div>
+              <div class="form-group-cyber">
+                <label>Loss Amount (INR) *</label>
+                <input type="number" id="dossierLossAmount" required placeholder="e.g. 25000" />
+              </div>
+            </div>
+            <div class="row-two">
+              <div class="form-group-cyber">
+                <label>Fraud Category *</label>
+                <select id="dossierFraudType" class="select-cyber">
+                  <option value="UPI / Online Financial Fraud">UPI / Online Financial Cyber Fraud</option>
+                  <option value="Digital Arrest / Law Enforcement Impersonation">Digital Arrest (CBI/Police Impersonation)</option>
+                  <option value="Electricity Bill Disconnection Scam">Electricity Bill Disconnection Extortion</option>
+                  <option value="Part-Time Telegram Job / Task Fraud">Part-Time Telegram Job / Task Investment</option>
+                  <option value="Fake Loan App Extortion & Blackmail">Fake Loan App Blackmail & Extortion</option>
+                  <option value="FedEx / Customs Narcotics Package Scam">FedEx / Customs Narcotics Package Scam</option>
+                </select>
+              </div>
+              <div class="form-group-cyber">
+                <label>Bank UTR / Transaction ID *</label>
+                <input type="text" id="dossierTxId" required placeholder="e.g. 429381029381" />
+              </div>
+            </div>
+            <div class="row-two">
+              <div class="form-group-cyber">
+                <label>Suspect Mobile</label>
+                <input type="text" id="dossierSuspectPhone" placeholder="e.g. 9123456789" />
+              </div>
+              <div class="form-group-cyber">
+                <label>Suspect UPI ID / VPA</label>
+                <input type="text" id="dossierSuspectUpi" placeholder="e.g. fraudster@okhdfcbank" />
+              </div>
+            </div>
+            <div class="form-group-cyber">
+              <label>Incident Summary &amp; Chat Transcript Narrative</label>
+              <textarea id="dossierChatEvidence" placeholder="Describe the approach, threats made, and payment details..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary-block" id="btnGenerateDossier">
+              ⚡ GENERATE FORMAL CYBER CRIME FIR EVIDENCE DOSSIER →
+            </button>
+          </form>
+        </div>
+
+        <div class="cyber-panel">
+          <div class="panel-head">
+            <h3>Official Complaint Evidence Packet</h3>
+            <div class="action-btn-row">
+              <button class="btn-secondary-sm" id="btnPrintDossier" disabled>🖨️ Print / PDF</button>
+              <button class="btn-secondary-sm" id="btnCopyDossier" disabled>📋 Copy Letter</button>
+            </div>
+          </div>
+          <div class="golden-hour-alert" id="goldenHourBanner" style="display:none;">
+            <h4>⏱️ CALL 1930 HELPLINE IMMEDIATELY!</h4>
+            <p>Quote Transaction UTR and Suspect UPI to the nodal police officer within 2-4 hours to place an immediate lien on beneficiary accounts.</p>
+          </div>
+          <div class="dossier-preview-scroll">
+            <pre id="dossierLetterContent">Fill details on the left to generate your formal complaint letter...</pre>
+          </div>
+          <div id="legalSectionsBox" style="display:none;">
+            <label class="input-label">APPLICABLE INDIAN LEGAL PROVISIONS:</label>
+            <ul class="clean-reasons-list" id="legalSectionsList"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB-PANE 6: KEYPAD BHARAT SIMULATOR -->
+    <div id="suite-pane-keypad" class="suite-pane">
+      <div class="keypad-layout">
+        <!-- Phone Case -->
+        <div class="keypad-phone-case">
+          <div class="keypad-phone-top">SCAMSATHI <span>BHARAT</span></div>
+          <div class="keypad-screen" id="keypadScreen">
+            <div class="screen-top-bar">
+              <span>📶 JIO BHARAT</span>
+              <span>🔋 92%</span>
+            </div>
+            <div class="screen-content" id="screenBody">
+              <div class="clock-display" id="keypadClock">18:00</div>
+              <div class="small-hint">ScamSathi Shield Ready</div>
+              <div class="dial-code-badge">Dial <strong>*555#</strong></div>
+            </div>
+            <div class="screen-bot-bar">
+              <span id="softkeyLeft">Menu</span>
+              <span id="softkeyRight">Back</span>
+            </div>
+          </div>
+
+          <div class="keypad-grid">
+            <div class="keypad-row">
+              <button class="k-btn call-green" id="keyCall">📞</button>
+              <button class="k-btn ok-btn" id="keyOk">OK</button>
+              <button class="k-btn end-red" id="keyEnd">🔴</button>
+            </div>
+            <div class="keypad-row">
+              <button class="k-btn num" data-key="1">1</button>
+              <button class="k-btn num" data-key="2">2</button>
+              <button class="k-btn num" data-key="3">3</button>
+            </div>
+            <div class="keypad-row">
+              <button class="k-btn num" data-key="4">4</button>
+              <button class="k-btn num" data-key="5">5</button>
+              <button class="k-btn num" data-key="6">6</button>
+            </div>
+            <div class="keypad-row">
+              <button class="k-btn num" data-key="7">7</button>
+              <button class="k-btn num" data-key="8">8</button>
+              <button class="k-btn num" data-key="9">9</button>
+            </div>
+            <div class="keypad-row">
+              <button class="k-btn num" data-key="*">*</button>
+              <button class="k-btn num" data-key="0">0</button>
+              <button class="k-btn num" data-key="#">#</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Simulator Controls -->
+        <div class="cyber-panel">
+          <div class="panel-head">
+            <h3>Professor Viva Demo Shortcuts</h3>
+            <span class="badge-tag">SIMULATED GSM USSD GATEWAY</span>
+          </div>
+          <div class="quick-demo-buttons">
+            <button class="btn-primary-sm" id="btnDemoUssd">1. Dial *555# (Start USSD)</button>
+            <button class="btn-secondary-sm" id="btnDemoCheckPhone">2. Test Check Phone Number</button>
+            <button class="btn-secondary-sm" id="btnDemoCheckHeader">3. Test Check Bank SMS Header</button>
+            <button class="btn-secondary-sm" id="btnDemoEmergency1930">4. Emergency 1930 Helpline</button>
+          </div>
+
+          <div class="sms-gateway-box" style="margin-top:20px;">
+            <h4>✉️ SMS Auto-Responder Gateway (56161)</h4>
+            <p>Forward a suspicious SMS to shortcode 56161 to receive an instant 160-character verdict:</p>
+            <textarea id="keypadSmsInput" placeholder="Enter SMS text to simulate forwarding... (e.g. Your electricity bill is pending, pay now)"></textarea>
+            <button class="btn-primary-block" id="btnSimulateSms">SIMULATE SMS TO SCAMSATHI →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB-PANE 7: ANDROID OVERLAY SIMULATOR -->
+    <div id="suite-pane-android" class="suite-pane">
+      <div class="android-sim-layout">
+        <div class="android-device-frame">
+          <div class="punchhole-cam"></div>
+          <div class="device-screen">
+            <div class="mock-chat-header">
+              <div class="avatar-circle">⚡</div>
+              <div>
+                <strong>Power Board Notification</strong>
+                <small>+91 98765 43210</small>
+              </div>
+            </div>
+            <div class="mock-chat-body">
+              <div class="chat-bubble-danger">
+                ⚠️ <strong>FINAL WARNING:</strong> Your electricity power will be DISCONNECTED TONIGHT at 9:30 PM. Call officer immediately: <strong>9876543210</strong> or download bill APK: <u>http://bijli-bill.xyz/pay.apk</u>
+              </div>
+            </div>
+
+            <!-- Floating Bubble -->
+            <div class="floating-bubble-widget" id="mockFloatingBubble" title="Tap to scan active screen">
+              <span>🛡️</span>
+            </div>
+
+            <!-- Floating Bottom Sheet -->
+            <div class="floating-sheet" id="mockBottomSheet">
+              <div class="sheet-bar"></div>
+              <div class="sheet-title">
+                <strong>🛡️ ScamSathi Screen Assist</strong>
+                <button id="btnCloseSheet">✕</button>
+              </div>
+              <div class="sheet-alert-box">
+                <strong>CRITICAL RISK · 100/100</strong>
+                <p>Disconnection Extortion &amp; Unofficial APK detected from a personal 10-digit SIM.</p>
+              </div>
+              <div class="sheet-btns">
+                <button class="btn-sheet-red" id="btnMockBlock">🚫 Auto-Block Sender</button>
+                <button class="btn-sheet-blue" id="btnMockReport">⚖️ File 1930 Report</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cyber-panel">
+          <div class="panel-head">
+            <h3>Android Production Architecture</h3>
+            <span class="badge-tag">SIMULATED OVERLAY CONTROLLER</span>
+          </div>
+          <p>The Android app in <code>android/</code> uses official Google Play Store compliant APIs:</p>
+          <ul class="clean-reasons-list" style="margin-top:14px;">
+            <li><strong>SYSTEM_ALERT_WINDOW:</strong> Renders the floating bubble over WhatsApp, SMS &amp; Phone dialers.</li>
+            <li><strong>MediaProjection API:</strong> Google-approved on-screen optical frame capture with user consent.</li>
+            <li><strong>Google ML Kit Vision:</strong> Sub-second on-device text recognition.</li>
+            <li><strong>Quick Settings TileService:</strong> Pull-down notification bar scan button.</li>
+          </ul>
+          <button class="btn-primary-block" id="btnTriggerAndroidBubble" style="margin-top:20px;">
+            ⚡ TRIGGER FLOATING OVERLAY SCAN
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB-PANE 8: COMMUNITY THREAT REGISTRY -->
+    <div id="suite-pane-reports" class="suite-pane">
+      <div class="grid-two">
+        <div class="cyber-panel">
+          <div class="panel-head">
+            <h3>Submit Community Threat</h3>
+          </div>
+          <form id="communityReportForm" class="cyber-form">
+            <div class="form-group-cyber">
+              <label>Indicator Type</label>
+              <select id="reportKind" class="select-cyber">
+                <option value="URL / Phishing Domain">URL / Phishing Domain</option>
+                <option value="Phone Number (Spammer)">Phone Number (Spammer)</option>
+                <option value="SMS Sender Header">SMS Sender Header</option>
+                <option value="Fraudulent UPI ID">Fraudulent UPI ID / VPA</option>
+              </select>
+            </div>
+            <div class="form-group-cyber">
+              <label>Suspicious Indicator (Domain, Number or UPI) *</label>
+              <input type="text" id="reportIndicator" required placeholder="e.g. secure-sbi-update.xyz or 9876543210" />
+            </div>
+            <div class="form-group-cyber">
+              <label>Incident Narrative / Description</label>
+              <textarea id="reportDescription" placeholder="Explain what the scammer claimed..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary-block">SUBMIT TO COMMUNITY REGISTRY →</button>
+            <div id="reportMsg" style="margin-top:8px;"></div>
+          </form>
+        </div>
+
+        <div class="cyber-panel">
+          <div class="panel-head">
+            <h3>Community Threat Stream</h3>
+            <button class="btn-secondary-sm" id="btnRefreshReports">↻ Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table class="cyber-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>TYPE</th>
+                  <th>INDICATOR</th>
+                  <th>STATUS</th>
+                  <th>DATE</th>
+                </tr>
+              </thead>
+              <tbody id="communityReportsTableBody">
+                <tr><td colspan="5" class="text-center">Loading threat stream...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== TRUECALLER-STYLE PHONE + OTP AUTH MODAL ==================== -->
+  <div class="modal-overlay" id="authModalOverlay">
+    <div class="auth-modal-card">
+      <button class="btn-close-modal" id="btnCloseAuthModal">✕</button>
+
+      <!-- Step 1: Phone Number Input -->
+      <div class="auth-step active" id="authStepPhone">
+        <div class="auth-header">
+          <div class="auth-logo">🛡️</div>
+          <h2>Sign In with Mobile</h2>
+          <p>Instant Truecaller-style phone verification. Zero passwords needed.</p>
+        </div>
+
+        <div class="phone-input-group">
+          <span class="country-badge">🇮🇳 +91</span>
+          <input type="tel" id="authPhoneNumber" placeholder="Enter 10-digit mobile number" maxlength="10" />
+        </div>
+
+        <button class="btn-primary-block" id="btnSendOtp">
+          SEND 6-DIGIT OTP →
+        </button>
+
+        <div class="auth-footer-note">
+          🔒 Secured by ScamSathi Citizen Identity Protocol. By signing in, you agree to our responsible defense charter.
+        </div>
+      </div>
+
+      <!-- Step 2: OTP Verification -->
+      <div class="auth-step" id="authStepOtp">
+        <div class="auth-header">
+          <div class="auth-logo">🔑</div>
+          <h2>Enter Verification Code</h2>
+          <p id="otpPhoneNotice">Enter the 6-digit OTP sent to your phone.</p>
+        </div>
+
+        <div class="otp-inputs-row">
+          <input type="text" class="otp-digit" maxlength="1" data-idx="0" autofocus />
+          <input type="text" class="otp-digit" maxlength="1" data-idx="1" />
+          <input type="text" class="otp-digit" maxlength="1" data-idx="2" />
+          <input type="text" class="otp-digit" maxlength="1" data-idx="3" />
+          <input type="text" class="otp-digit" maxlength="1" data-idx="4" />
+          <input type="text" class="otp-digit" maxlength="1" data-idx="5" />
+        </div>
+
+        <div class="dev-otp-helper" id="devOtpBanner" style="display:none;">
+          <small>⚡ DEMO OTP: <strong id="devOtpCode">123456</strong> (Click to auto-fill)</small>
+        </div>
+
+        <button class="btn-primary-block" id="btnVerifyOtp">
+          VERIFY &amp; ACCESS DEFENSE SUITE →
+        </button>
+
+        <div class="resend-row">
+          <span id="otpTimerText">Resend in 30s</span>
+          <button class="btn-text-link" id="btnResendOtp" style="display:none;">Resend OTP</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Quick Profile Setup (First Time User) -->
+      <div class="auth-step" id="authStepProfile">
+        <div class="auth-header">
+          <div class="auth-logo">👤</div>
+          <h2>Citizen Profile Setup</h2>
+          <p>Personalize your ScamSathi legal dossier credentials.</p>
+        </div>
+
+        <div class="form-group-cyber">
+          <label>Full Name</label>
+          <input type="text" id="authFullName" placeholder="e.g. Akshat Kumar" />
+        </div>
+
+        <div class="form-group-cyber">
+          <label>City &amp; State</label>
+          <input type="text" id="authCity" placeholder="e.g. New Delhi, Delhi" />
+        </div>
+
+        <button class="btn-primary-block" id="btnSaveProfile">
+          COMPLETE ONBOARDING →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Footer -->
+  <footer class="cyber-footer">
+    <div class="footer-container">
+      <div class="footer-col-left">
+        <strong>SCAMSATHI AI CYBER DEFENSE ECOSYSTEM</strong>
+        <p>Commercial-grade anti-fraud intelligence platform for Bharat. Protecting citizens across web, Android, and feature phones.</p>
+      </div>
+      <div class="footer-col-right">
+        <span>Citizen Financial Cyber Fraud Helpline: <strong>1930</strong></span> · 
+        <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== RURAL / ACCESSIBILITY FLOATING AI VOICE HELPER ==================== -->
+  <div class="floating-voice-widget" id="floatingVoiceWidget" title="AI आवाज सहायता (Click to listen to voice guidance in Hindi)">
+    <button type="button" class="btn-voice-pill" id="btnGlobalVoiceAssist">
+      <span class="voice-icon">🔊</span>
+      <span class="voice-pill-text">AI आवाज सहायता (बोलकर समझाओ)</span>
+    </button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
